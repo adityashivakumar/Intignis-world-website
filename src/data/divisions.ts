@@ -1,17 +1,17 @@
 import type { Division } from "../types/division";
 
 export const divisions: Division[] = [
-  {
+{
     id: "industrial-solutions",
     slug: "industrial-solutions",
     name: "Industrial Solutions",
     tagline: "Optimized Combustion. Higher Efficiency.",
-    shortDescription: "Boiler chemistry and combustion optimization solutions for industrial fuel and steam efficiency.",
+    shortDescription: "Reduces pollution levels and optimizes combustion for industrial factories using coal-fired furnaces.",
     description:
-      "Our Industrial Solutions division is built around Fire-Sol®, a range of combustion and boiler chemistry products tailored to boiler type, fuel type and customer requirements.",
+      "Our Industrial Solutions division is built around Fire-Sol®. Designed for factories and industrial plants using coal for furnaces or production, simply adding a bag of Fire-Sol significantly reduces the pollution levels that normal coal burning generates while optimizing overall combustion efficiency.",
     themeColor: "ind-navy",
-    heroImage: "/images/hero/hero-industrial.jpg",
-    keywords: ["boiler", "combustion", "fuel", "coal", "biomass", "steam", "industrial", "fire-sol"],
+    heroImage: "/images/industrial/firesol-furnace.jpg", // Ensure your new factory/exhaust image is saved here
+    keywords: ["boiler", "combustion", "fuel", "coal", "furnace", "pollution control", "steam", "industrial", "fire-sol", "emissions"],
   },
   {
     id: "human-consumables",

@@ -12,18 +12,24 @@ const href = `/${product.division}/products/${product.slug}`;
 
 <a
   href={href}
-  class:list={[
-    "group flex flex-col overflow-hidden rounded-sm border border-black/10 bg-white transition-shadow hover:shadow-lg",
-  ]}
+  class="group flex flex-col overflow-hidden rounded-sm border border-black/10 bg-white transition-shadow hover:shadow-lg"
 >
-  <!-- Removed padding, set to aspect-square for perfect 1:1 image fitting -->
-  <div class:list={["w-full overflow-hidden border-b border-black/5", compact ? "aspect-[4/3]" : "aspect-square"]}>
+  <!-- 
+    aspect-[3/4] perfectly matches your 1086x1448 image dimensions.
+    flex items-center justify-center + p-4 keeps the image centered with clean padding.
+  -->
+  <div 
+    class:list={[
+      "w-full overflow-hidden border-b border-black/5 bg-white flex items-center justify-center p-4",
+      compact ? "aspect-4/3" : "aspect-[3/4]"
+    ]}
+  >
     <img
       src={product.image}
       alt={product.name}
       loading="lazy"
       decoding="async"
-      class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+      class="max-h-full max-w-full object-contain object-center transition-transform duration-300 group-hover:scale-105"
     />
   </div>
   
