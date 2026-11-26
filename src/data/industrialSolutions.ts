@@ -16,7 +16,7 @@ export const fireSolTechnicalBenefits = [
 ];
 
 export const industrialProducts: IndustrialProduct[] = [
-  // --- FIRESOL BOILER CHEMICALS (All use the firesol.png image) ---
+  // --- FIRESOL BOILER CHEMICALS (Each SKU mapped to its own image) ---
   {
     id: "fs-0136",
     slug: "firesol-0136",
@@ -30,8 +30,8 @@ export const industrialProducts: IndustrialProduct[] = [
     shortDescription: "Fire-Sol formulation for Manual Fired Boilers running on coal, wood or biomass.",
     description: "FireSol® 0136 is formulated for Manual Fired Boilers (MFB) and is tailored to fuels such as coal, wood or biomass, improving the combustion process to help boilers run more efficiently.",
     application: "Manual Fired Boilers using coal, wood, or biomass as fuel.",
-    image: "/images/industrial/firesol.png",
-    gallery: ["/images/industrial/firesol.png"],
+    image: "/images/industrial/firesol-0136.png",
+    gallery: ["/images/industrial/firesol-0136.png"],
     keyFeatures: ["Tailored to Manual Fired Boilers", "Improves combustion efficiency", "Custom-modified per fuel and boiler"],
     technicalBenefits: fireSolTechnicalBenefits,
     specifications: [
@@ -57,8 +57,8 @@ export const industrialProducts: IndustrialProduct[] = [
     shortDescription: "Fire-Sol formulation for Fluidized Bed Combustion boilers using coal, biomass and waste materials.",
     description: "FireSol® 0623 is formulated for Fluidized Bed Combustion (FBC) boilers, adapted to fuel including coal, biomass, and waste materials to improve combustion efficiency and boiler performance.",
     application: "Fluidized Bed Combustion boilers using coal, biomass, or waste materials.",
-    image: "/images/industrial/firesol.png",
-    gallery: ["/images/industrial/firesol.png"],
+    image: "/images/industrial/firesol-0623.png",
+    gallery: ["/images/industrial/firesol-0623.png"],
     keyFeatures: ["Tailored to FBC boilers", "Improves combustion efficiency", "Custom-modified per fuel and boiler"],
     technicalBenefits: fireSolTechnicalBenefits,
     specifications: [
@@ -84,8 +84,8 @@ export const industrialProducts: IndustrialProduct[] = [
     shortDescription: "Fire-Sol formulation for AFBC boilers running on coal, lignite, biomass and other solid fuels.",
     description: "FireSol® 1623 is formulated for Atmospheric Fluidized Bed Combustion (AFBC) boilers, adapted to fuels including coal, lignite, biomass, and other solid fuels.",
     application: "Atmospheric Fluidized Bed Combustion boilers using coal, lignite, biomass, or other solid fuels.",
-    image: "/images/industrial/firesol.png",
-    gallery: ["/images/industrial/firesol.png"],
+    image: "/images/industrial/firesol-1623.png",
+    gallery: ["/images/industrial/firesol-1623.png"],
     keyFeatures: ["Tailored to AFBC boilers", "Improves combustion efficiency", "Custom-modified per fuel and boiler"],
     technicalBenefits: fireSolTechnicalBenefits,
     specifications: [
@@ -111,8 +111,8 @@ export const industrialProducts: IndustrialProduct[] = [
     shortDescription: "Fire-Sol formulation for CFBC boilers, compatible with coal, lignite, biomass and certain industrial wastes.",
     description: "FireSol® 3623 is formulated for Circulating Fluidized Bed Combustion (CFBC) boilers, adapted to fuels including coal, lignite, biomass, and even certain types of industrial wastes.",
     application: "Circulating Fluidized Bed Combustion boilers using coal, lignite, biomass, or certain industrial wastes.",
-    image: "/images/industrial/firesol.png",
-    gallery: ["/images/industrial/firesol.png"],
+    image: "/images/industrial/firesol-3623.png",
+    gallery: ["/images/industrial/firesol-3623.png"],
     keyFeatures: ["Tailored to CFBC boilers", "Improves combustion efficiency", "Custom-modified per fuel and boiler"],
     technicalBenefits: fireSolTechnicalBenefits,
     specifications: [
@@ -138,8 +138,8 @@ export const industrialProducts: IndustrialProduct[] = [
     shortDescription: "Fire-Sol formulation for Spreader Stoker / Moving Grate boilers using coal, wood or biomass.",
     description: "FireSol® 1919 is formulated for Spreader Stoker / Moving Grate boilers, adapted to fuels such as coal, wood, and biomass.",
     application: "Spreader Stoker / Moving Grate boilers using coal, wood, or biomass.",
-    image: "/images/industrial/firesol.png",
-    gallery: ["/images/industrial/firesol.png"],
+    image: "/images/industrial/firesol-1919.png",
+    gallery: ["/images/industrial/firesol-1919.png"],
     keyFeatures: ["Tailored to Spreader Stoker / Moving Grate boilers", "Improves combustion efficiency", "Custom-modified per fuel and boiler"],
     technicalBenefits: fireSolTechnicalBenefits,
     specifications: [
@@ -165,8 +165,8 @@ export const industrialProducts: IndustrialProduct[] = [
     shortDescription: "Fire-Sol formulation for biomass fuel boilers using wood chips, pellets, logs and agricultural/municipal waste.",
     description: "FireSol® 0213 is formulated for boilers running on biomass fuel — wood chips, pellets, and logs, as well as agricultural and municipal waste.",
     application: "Boilers running on biomass fuel including wood chips, pellets, logs, and agricultural or municipal waste.",
-    image: "/images/industrial/firesol.png",
-    gallery: ["/images/industrial/firesol.png"],
+    image: "/images/industrial/firesol-0213.png",
+    gallery: ["/images/industrial/firesol-0213.png"],
     keyFeatures: ["Tailored to biomass fuel boilers", "Improves combustion efficiency", "Custom-modified per fuel and boiler"],
     technicalBenefits: fireSolTechnicalBenefits,
     specifications: [
@@ -179,8 +179,8 @@ export const industrialProducts: IndustrialProduct[] = [
     relatedProducts: ["firesol-1919", "firesol-0136"],
     status: "available",
   },
-  
-  // --- SPECIALTY CHEMICALS (Matching the other images in the zip folder) ---
+
+  // --- SPECIALTY CHEMICALS ---
   {
     id: "calcium-stearate",
     slug: "calcium-stearate",
@@ -278,7 +278,7 @@ export const industrialProducts: IndustrialProduct[] = [
     technicalBenefits: [],
     specifications: [
       { label: "Category", value: "Industrial Specialty Chemical" },
-      { label: "Form", value: "Powder" }
+      { label: "Form", value: "Powder" },
     ],
     applications: ["Industrial emulsions", "Surfactant formulations", "Chemical processing"],
     packaging: [],
@@ -305,14 +305,14 @@ export const industrialProducts: IndustrialProduct[] = [
     technicalBenefits: [],
     specifications: [
       { label: "Category", value: "Industrial Specialty Chemical" },
-      { label: "Form", value: "Powder" }
+      { label: "Form", value: "Powder" },
     ],
     applications: ["Plastics manufacturing", "Rubber processing", "Polymer stabilization"],
     packaging: [],
     certifications: [],
     relatedProducts: ["calcium-stearate", "magnesium-stearate"],
     status: "available",
-  }
+  },
 ];
 
 export function getIndustrialProduct(slug: string): IndustrialProduct | undefined {
