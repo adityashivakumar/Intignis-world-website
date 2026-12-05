@@ -5,6 +5,13 @@ export interface Specification {
   value: string;
 }
 
+export interface SpecificationTable {
+  title?: string;
+  columns: string[];
+  rows: (string | string[] | { cells: string[]; isSection?: boolean })[];
+  collapsibleThreshold?: number;
+}
+
 export type ProductStatus = "available" | "on-request" | "coming-soon";
 
 interface ProductBase {
@@ -19,6 +26,7 @@ interface ProductBase {
   gallery: string[];
   keyFeatures: string[];
   specifications: Specification[];
+  specTables?: SpecificationTable[];
   applications: string[];
   packaging: string[];
   certifications: string[];
@@ -26,13 +34,11 @@ interface ProductBase {
   status: ProductStatus;
 }
 
-/** Human Consumables product — belongs to a brand (Earth Blend, LactoNest, Sucrowin, Bionoids) */
 export interface ConsumableProduct extends ProductBase {
   division: "human-consumables";
   brand: string; // brand slug
 }
 
-/** Industrial Solutions product — Fire-Sol range, described by boiler + fuel compatibility */
 export interface IndustrialProduct extends ProductBase {
   division: "industrial-solutions";
   brand: string; // brand slug, e.g. "fire-sol"

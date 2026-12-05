@@ -1,21 +1,155 @@
 ---
-import type { Specification } from "../../types/product";
+import type { Specification, SpecificationTable } from "../../types/product";
 
 interface Props {
   specifications: Specification[];
+  specTables?: SpecificationTable[];
 }
-const { specifications } = Astro.props;
+const { specifications, specTables } = Astro.props;
+
+function normalizeRow(row: string | string[] | { cells: string[]; isSection?: boolean }) {
+  if (typeof row === "string") {
+    return { cells: [row], isSection: false };
+  }
+  if (Array.isArray(row)) {
+    return { cells: row, isSection: false };
+  }
+  return { cells: row.cells, isSection: Boolean(row.isSection) };
+}
 ---
 
-{specifications.length > 0 ? (
-  <dl class="divide-y divide-black/10 rounded-sm border border-black/10">
-    {specifications.map((spec) => (
-      <div class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-4">
-        <dt class="w-40 shrink-0 text-sm font-semibold text-brand-ink/60">{spec.label}</dt>
-        <dd class="text-sm text-brand-ink">{spec.value}</dd>
-      </div>
-    ))}
-  </dl>
-) : (
-  <p class="text-sm text-brand-ink/50">Specifications available on request.</p>
-)}
+<div class="space-y-6">
+  {specTables && specTables.length > 0 && (
+    <div class="space-y-6">
+      {specTables.map((table, tIdx) => {
+        const threshold = table.collapsibleThreshold ?? 8;
+        const isCollapsible = table.rows.length > threshold;
+        const previewRows = isCollapsible ? table.rows.slice(0, threshold) : table.rows;
+        const extraRows = isCollapsible ? table.rows.slice(threshold) : [];
+        const panelId = `spec-extra-${tIdx}`;
+        const btnId = `spec-toggle-${tIdx}`;
+
+        return (
+          <div class="overflow-hidden rounded-sm border border-black/10 bg-white" data-spec-table>
+            <div class="flex items-center justify-between gap-3 border-b border-black/10 bg-black/[0.03] px-4 py-2.5">
+              <div class="text-sm font-bold text-brand-ink">
+                {table.title ?? "Product Specifications"}
+              </div>
+              {isCollapsible && (
+                <button
+                  type="button"
+                  id={btnId}
+                  data-target={panelId}
+                  aria-expanded="false"
+                  class="inline-flex items-center gap-1.5 rounded-sm border border-black/15 bg-white px-2.5 py-1 text-xs font-semibold text-brand-ink hover:bg-black/[0.03]"
+                >
+                  <span data-arrow class="inline-block transition-transform duration-200">▸</span>
+                  <span data-label>Show all ({table.rows.length} rows)</span>
+                </button>
+              )}
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-black/10 bg-black/[0.02] text-brand-ink/75">
+                    {table.columns.map((col) => (
+                      <th class="px-3.5 py-2.5 font-semibold whitespace-nowrap">{col}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-black/10">
+                  {previewRows.map((rawRow) => {
+                    const row = normalizeRow(rawRow);
+                    if (row.isSection) {
+                      return (
+                        <tr class="bg-black/[0.04] font-semibold text-brand-ink">
+                          <td colspan={table.columns.length} class="px-3.5 py-2">
+                            {row.cells.filter(Boolean).join(" ")}
+                          </td>
+                        </tr>
+                      );
+                    }
+                    return (
+                      <tr class="even:bg-black/[0.015] hover:bg-black/[0.025]">
+                        {table.columns.map((_, idx) => (
+                          <td class="px-3.5 py-2.5 align-top text-brand-ink/85">
+                            {row.cells[idx] ?? ""}
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+
+                {isCollapsible && (
+                  <tbody id={panelId} class="hidden divide-y divide-black/10">
+                    {extraRows.map((rawRow) => {
+                      const row = normalizeRow(rawRow);
+                      if (row.isSection) {
+                        return (
+                          <tr class="bg-black/[0.04] font-semibold text-brand-ink">
+                            <td colspan={table.columns.length} class="px-3.5 py-2">
+                              {row.cells.filter(Boolean).join(" ")}
+                            </td>
+                          </tr>
+                        );
+                      }
+                      return (
+                        <tr class="even:bg-black/[0.015] hover:bg-black/[0.025]">
+                          {table.columns.map((_, idx) => (
+                            <td class="px-3.5 py-2.5 align-top text-brand-ink/85">
+                              {row.cells[idx] ?? ""}
+                            </td>
+                          ))}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                )}
+              </table>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  )}
+
+  {specifications.length > 0 ? (
+    <dl class="divide-y divide-black/10 overflow-hidden rounded-sm border border-black/10 bg-white">
+      {specifications.map((spec) => (
+        <div class="flex flex-col gap-1 px-5 py-3.5 even:bg-black/[0.015] sm:flex-row sm:items-baseline sm:gap-6">
+          <dt class="text-sm font-semibold text-brand-ink/65 sm:w-64 sm:shrink-0">{spec.label}</dt>
+          <dd class="text-sm leading-relaxed text-brand-ink">{spec.value}</dd>
+        </div>
+      ))}
+    </dl>
+  ) : (
+    (!specTables || specTables.length === 0) && (
+      <p class="text-sm text-brand-ink/50">Specifications available on request.</p>
+    )
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("button[data-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-target");
+      if (!targetId) return;
+      const body = document.getElementById(targetId);
+      if (!body) return;
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      const nextState = !expanded;
+      btn.setAttribute("aria-expanded", String(nextState));
+      body.classList.toggle("hidden", !nextState);
+      const arrow = btn.querySelector<HTMLElement>("[data-arrow]");
+      const label = btn.querySelector<HTMLElement>("[data-label]");
+      if (arrow) {
+        arrow.textContent = nextState ? "▾" : "▸";
+      }
+      if (label) {
+        label.textContent = nextState ? "Show less" : "Show more";
+      }
+    });
+  });
+</script>
